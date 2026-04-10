@@ -1,0 +1,6 @@
+.DS_Store
+**/.DS_Store
+.idea/
+**/.idea/
+cloud-openai.env
+**/cloud-openai.env

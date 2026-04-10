@@ -1,0 +1,45 @@
+//-----------------------------------------------------
+
+mvn clean package
+
+Starting the application with Ollama
+//-----------------------------------------------------
+
+mvn spring-boot:run -Plocal-ollama
+
+mvn spring-boot:run -Dspring-boot.run.profiles=local-ollama \
+    -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+
+
+Starting the application with OpenAI
+//-----------------------------------------------------
+
+mvn spring-boot:run -Pcloud-openai
+
+mvn spring-boot:run -Dspring-boot.run.profiles=cloud-openai \
+    -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+
+//-----------------------------------------------------
+
+Testing the application
+
+curl http://localhost:8080/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "userMessage": "Vad är vädret i stockholm i maj"
+  }'
+
+curl http://localhost:8080/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "userMessage": "Vad är ska man ha för kläder?"
+  }'
+
+curl http://localhost:8080/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "userMessage": "Vad är ska man ha för kläder?",
+    "systemPrompt": "You are in stockholm and the month is may, you are a helpful assistant."
+  }'
+
+

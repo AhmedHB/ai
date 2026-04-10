@@ -1,0 +1,51 @@
+//-----------------------------------------------------
+
+Starting the application with Ollama
+
+ollama list
+
+ollama pull llama3.1:8b
+
+//-----------------------------------------------------
+
+Start the server
+
+mvn clean package
+
+
+mvn spring-boot:run -Plocal-ollama
+
+mvn spring-boot:run -Dspring-boot.run.profiles=local-ollama \
+    -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+
+
+Starting the application with OpenAI
+//-----------------------------------------------------
+
+mvn spring-boot:run -Pcloud-openai
+
+mvn spring-boot:run -Dspring-boot.run.profiles=cloud-openai \
+    -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+
+//-----------------------------------------------------
+
+Testing the application
+
+curl http://localhost:8080/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "userMessage": "Hello"
+  }'
+
+curl http://localhost:8080/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "userMessage": "Tell me a joke"
+  }'
+
+curl http://localhost:8080/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "userMessage": "En kort dikt om livet för ankor i rymden."
+  }'
+
