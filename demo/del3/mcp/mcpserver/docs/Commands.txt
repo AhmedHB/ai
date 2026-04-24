@@ -1,0 +1,46 @@
+#Spring application
+
+mvn clean package
+
+mvn spring-boot:run
+
+//-----------------------------------------------------
+
+ollama pull gemma3:1b
+
+
+//-----------------------------------------------------
+
+api-key
+e1c1b87b28f55dfba9aafaa674e0c1b7
+
+bas url
+https://superheroapi.com/api/e1c1b87b28f55dfba9aafaa674e0c1b7
+
+
+exempel
+curl -L "https://superheroapi.com/api/e1c1b87b28f55dfba9aafaa674e0c1b7/search/batman" \
+ -H "Content-Type: application/json" \
+ | jq .
+
+curl -L "https://superheroapi.com/api/e1c1b87b28f55dfba9aafaa674e0c1b7/69" \
+  -H "Content-Type: application/json" \
+  | jq .
+
+  curl -L "https://superheroapi.com/api/api-key/69" \
+    -H "Content-Type: application/json" \
+    | jq .
+
+//-----------------------------------------------------
+
+RestController
+
+curl "http://localhost:9090/api/search?name=batman" \
+  -H "Content-Type: application/json" \
+  | jq .
+
+curl "http://localhost:9090/api/69" \
+  -H "Content-Type: application/json" \
+  | jq .
+
+

@@ -1,0 +1,3 @@
+Install inspector
+npx @modelcontextprotocol/inspector
+

@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: demo
+
+  main:
+    web-application-type: none
+
+  ai:
+    openai:
+      base-url: https://api.openai.com
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.7
+          max-tokens: 5000
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          #model: gemma3:1b
+          model: llama3.1:8b
+          temperature: 0.7
+          max-tokens: 5000
+app:
+  integration:
+    super-hero:
+      base-url: https://www.superheroapi.com
+      api-key: ${SUPERHERO_API_KEY}
+    weather-data:
+      base-url: https://api.openweathermap.org/data/2.5/weather
+      api-key: ${WEATHERDATA_API_KEY}

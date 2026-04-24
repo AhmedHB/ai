@@ -1,0 +1,25 @@
+spring:
+  application.name: mcpserver
+
+  ai:
+    mcp.server:
+      name: my-superhero-server
+      version: 0.0.1
+
+    # Using spring-ai-starter-mcp-server-webmvc
+      type: sync
+      instructions: "This server provides superhero information"
+      sse-endpoint: /sse
+      capabilities.completion: true
+      capabilities.prompt: true
+      capabilities.resource: true
+      capabilities.tool: true
+
+server:
+  port: 9090
+
+app:
+  integration:
+    super-hero:
+      base-url: https://www.superheroapi.com
+      api-key: ${SUPERHERO_API_KEY}

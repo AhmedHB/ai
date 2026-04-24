@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: demo
+
+  ai:
+    vectorstore:
+      milvus:
+        host: localhost
+        port: 19530

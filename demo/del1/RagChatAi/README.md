@@ -2,11 +2,15 @@
 
 Detta projekt visar Retrieval-Augmented Generation i Spring Boot. Applikationen kombinerar en språkmodell med dokumentkontext från indexerad flygdata och använder den informationen för att svara på frågor om exempelvis avgångar, datum och status.
 
-## Funktion
+## Det här demonstreras
 
-Applikationen exponerar ett REST-API:
+- RAG med dokumentbaserad sökning
+- REST-endpointen `POST /api/chat`
+- körning med antingen lokal Ollama eller OpenAI
 
-- `POST /api/chat`
+## API
+
+Applikationen exponerar `POST /api/chat`.
 
 Exempel på request:
 
@@ -16,51 +20,28 @@ Exempel på request:
 }
 ```
 
-## Teknik
+## Förutsättningar
 
 - Java 21
-- Spring Boot
-- Spring AI
 - Maven
-- Spring Security
-- Embeddings och vector store för dokumentbaserad sökning
+- `OPENAI_API_KEY` eller lokal Ollama
+- vid lokal körning behöver Ollama finnas på `http://localhost:11434`
 
-## AI-provider
+Projektet kan köras med profilerna `local-ollama` och `cloud-openai`.
 
-Projektet kan köras med två profiler:
+## Egna nycklar
 
-- `local-ollama` för lokal körning mot Ollama
-- `cloud-openai` för körning mot OpenAI
+För profilen `local-ollama` behövs ingen `env/local.env.properties`.
 
-I grundkonfigurationen används:
+För profilen `cloud-openai` kan du skapa filen `env/cloud.env.properties` med den här strukturen:
 
-- chatmodell för Ollama: `llama3.1:8b`
-- embeddingmodell för Ollama: `nomic-embed-text`
-- chatmodell för OpenAI: `gpt-4o-mini`
-- embeddingmodell för OpenAI: `text-embedding-3-small`
-
-## Konfiguration
-
-Grundinställningar finns i `src/main/resources/application.yaml`.
-
-OpenAI använder miljövariabeln `OPENAI_API_KEY`. Om du vill läsa från fil kan den ligga i:
-
-```text
-env/cloud-openai.env
+```properties
+OPENAI_API_KEY=din-openai-nyckel
 ```
 
-Vid uppstart läses dokument från klasspath-resursen som konfigureras via:
+Filen är git-ignorerad och ska inte committas.
 
-```yaml
-app:
-  documents:
-    metadata:
-      filename: flights.md
-```
-
-Dokumentraderna indexeras i en in-memory vector store och används sedan för sökning.
-
-## Starta applikationen
+## Köra projektet
 
 Bygg projektet:
 
@@ -82,14 +63,21 @@ mvn spring-boot:run -Pcloud-openai
 
 Applikationen startar som standard på `http://localhost:8080`.
 
-## Hur det fungerar
+Vid uppstart läses dokument från klasspath-resursen som konfigureras via:
+
+```yaml
+app:
+  documents:
+    metadata:
+      filename: flights.md
+```
+
+Dokumentraderna indexeras i en in-memory vector store och används sedan för sökning.
+
+## Så fungerar det
 
 1. Klienten skickar en fråga till `POST /api/chat`.
 2. `ChatService` försöker först hitta exakta dokumentträffar baserat på exempelvis datum, flightnummer eller status.
 3. Om ingen exakt träff hittas används semantisk sökning i vector store.
 4. Hittad dokumentkontext byggs in i den prompt som skickas till modellen.
 5. Modellen instrueras att svara enbart baserat på den tillgängliga kontexten.
-
-## Syfte i del 1
-
-Detta exempel visar hur RAG kan användas i Spring Boot för att minska hallucinationer och förankra modellens svar i konkret data. Det kompletterar de tidigare exemplen genom att introducera dokumentbaserad hämtning som en del av promptflödet.

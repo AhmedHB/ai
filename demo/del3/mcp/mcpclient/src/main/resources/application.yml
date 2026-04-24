@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: mcpclient
+
+  main:
+    web-application-type: none
+
+  ai:
+    openai:
+      base-url: https://api.openai.com
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.7
+          max-tokens: 5000
+
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: llama3.1:8b
+          temperature: 0.7
+          max-tokens: 5000
+
+    mcp:
+      client:
+        toolcallback:
+          enabled: true
+        sse:
+          connections:
+            superheroserver:
+              url: http://localhost:9090/sse
+
+logging:
+  level:
+    io.modelcontextprotocol.client: WARN
+    io.modelcontextprotocol.spec: WARN
+
+server:
+  port: 8080

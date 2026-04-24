@@ -1,0 +1,91 @@
+spring:
+  application:
+    name: demo
+
+  main:
+    web-application-type: none
+
+  ai:
+    # =========================
+    # OpenAI configuration
+    # =========================
+    openai:
+      base-url: https://api.openai.com
+      api-key: ${OPENAI_API_KEY}
+
+      chat:
+        options:
+          # OpenAI model to use
+          model: gpt-4o-mini
+
+          # Controls randomness:
+          # 0.0–0.2 → very deterministic, factual
+          # 0.3–0.7 → balanced (recommended for most apps)
+          # 0.8–1.0 → creative, varied, less predictable
+          temperature: 0.1
+
+          # Maximum number of tokens in the response.
+          # This includes words + punctuation.
+          # Low values may truncate responses.
+          max-tokens: 100
+
+    # =========================
+    # Ollama (local LLM) configuration
+    # =========================
+    ollama:
+      # Ollama server endpoint (must be running locally)
+      base-url: http://localhost:11434
+
+      chat:
+        options:
+          # Local model name as pulled by Ollama
+          # Make sure this exists: `ollama pull gemma3:1b`
+          model: gemma3:1b
+
+          # ---------------------------
+          # TEMPERATURE
+          # ---------------------------
+          # Controls creativity / randomness in generation.
+          #
+          # 0.1–0.3 → very focused, factual, repeatable
+          # 0.4–0.7 → balanced (good default for chat)
+          # 0.8–1.0 → very creative, exploratory, less predictable
+          #
+          # Higher values may introduce hallucinations.
+          temperature: 0.1
+
+          # ---------------------------
+          # MAX TOKENS
+          # ---------------------------
+          # Maximum length of the generated response.
+          #
+          #   5–25     → single words or very short phrases
+          #   50–500   → short explanations / answers
+          #   1000+    → long-form content (articles, docs)
+          #
+          # NOTE: Very small values will cause abrupt cutoffs.
+          max-tokens: 250
+
+          # ---------------------------
+          # TOP-K SAMPLING
+          # ---------------------------
+          # Limits token selection to the top K most likely tokens.
+          #
+          # Smaller values → safer, more predictable output
+          # Larger values  → more diverse vocabulary
+          #
+          # Common values: 40–50
+          top-k: 50
+
+          # ---------------------------
+          # TOP-P (NUCLEUS SAMPLING)
+          # ---------------------------
+          # Chooses tokens from the smallest set whose cumulative
+          # probability ≥ top-p.
+          #
+          # 0.8  → conservative, focused
+          # 0.9  → balanced (very common)
+          # 0.95 → more creative and diverse
+          #
+          # Often used together with temperature.
+          top-p: 0.8

@@ -2,11 +2,15 @@
 
 Detta projekt visar hur en Spring Boot-applikation kan styra modellens beteende med hjälp av en explicit prompt. Jämfört med `SimpleChatAi` kan klienten här skicka med en systemprompt som påverkar ton, roll och instruktioner för svaret.
 
-## Funktion
+## Det här demonstreras
 
-Applikationen exponerar ett REST-API:
+- promptstyrning via `systemPrompt`
+- REST-endpointen `POST /api/chat`
+- körning med antingen lokal Ollama eller OpenAI
 
-- `POST /api/chat`
+## API
+
+Applikationen exponerar `POST /api/chat`.
 
 Exempel på request:
 
@@ -17,39 +21,28 @@ Exempel på request:
 }
 ```
 
-## Teknik
+## Förutsättningar
 
 - Java 21
-- Spring Boot
-- Spring AI
 - Maven
-- Spring Security
+- `OPENAI_API_KEY` eller lokal Ollama
+- vid lokal körning behöver Ollama finnas på `http://localhost:11434`
 
-## AI-provider
+Projektet kan köras med profilerna `local-ollama` och `cloud-openai`.
 
-Projektet kan köras med två profiler:
+## Egna nycklar
 
-- `local-ollama` för lokal körning mot Ollama
-- `cloud-openai` för körning mot OpenAI
+För profilen `local-ollama` behövs ingen `env/local.env.properties`.
 
-I grundkonfigurationen används:
+För profilen `cloud-openai` kan du skapa filen `env/cloud.env.properties` med den här strukturen:
 
-- chatmodell för Ollama: `llama3.1:8b`
-- chatmodell för OpenAI: `gpt-4o-mini`
-
-## Konfiguration
-
-Grundinställningar finns i `src/main/resources/application.yaml`.
-
-OpenAI använder miljövariabeln `OPENAI_API_KEY`. Om du vill läsa från fil kan den ligga i:
-
-```text
-env/cloud-openai.env
+```properties
+OPENAI_API_KEY=din-openai-nyckel
 ```
 
-Lokal Ollama använder `http://localhost:11434`.
+Filen är git-ignorerad och ska inte committas.
 
-## Starta applikationen
+## Köra projektet
 
 Bygg projektet:
 
@@ -71,14 +64,10 @@ mvn spring-boot:run -Pcloud-openai
 
 Applikationen startar som standard på `http://localhost:8080`.
 
-## Hur det fungerar
+## Så fungerar det
 
 1. Klienten skickar `userMessage` och valfritt `systemPrompt` till `POST /api/chat`.
 2. `ChatController` tar emot requesten.
 3. `ChatService` bygger upp en prompt med Spring AI `ChatClient`.
 4. Om `systemPrompt` innehåller text skickas den med som styrande instruktion till modellen.
 5. Modellens svar returneras som ren text.
-
-## Syfte i del 1
-
-Detta exempel visar nästa steg efter en enkel chattintegration: hur prompt engineering kan användas i Spring Boot för att påverka modellens beteende utan att ändra applikationens kärnlogik.

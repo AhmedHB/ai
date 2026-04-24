@@ -1,0 +1,85 @@
+#Spring application
+
+mvn clean package
+
+
+mvn spring-boot:run -Dspring-boot.run.profiles=local
+
+mvn spring-boot:run -Dspring-boot.run.profiles=local \
+    -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+
+
+mvn spring-boot:run -Dspring-boot.run.profiles=cloud
+
+mvn spring-boot:run -Dspring-boot.run.profiles=cloud \
+    -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+
+//-----------------------------------------------------
+
+
+mvn spring-boot:run -Plocal
+
+mvn spring-boot:run -Plocal \
+-Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+
+
+mvn spring-boot:run -Pcloud
+
+mvn spring-boot:run -Pcloud \
+-Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+
+
+//-----------------------------------------------------
+
+ollama pull gemma3:1b
+
+
+//-----------------------------------------------------
+
+api-key
+e1c1b87b28f55dfba9aafaa674e0c1b7
+
+bas url
+https://superheroapi.com/api/e1c1b87b28f55dfba9aafaa674e0c1b7
+
+
+exempel
+curl -L "https://superheroapi.com/api/e1c1b87b28f55dfba9aafaa674e0c1b7/search/batman" \
+ -H "Content-Type: application/json" \
+ | jq .
+
+curl -L "https://superheroapi.com/api/e1c1b87b28f55dfba9aafaa674e0c1b7/69" \
+  -H "Content-Type: application/json" \
+  | jq .
+
+  curl -L "https://superheroapi.com/api/api-key/69" \
+    -H "Content-Type: application/json" \
+    | jq .
+
+
+
+//-----------------------------------------------------
+
+RestController
+
+curl "http://localhost:8080/api/search?name=batman" \
+  -H "Content-Type: application/json" \
+  | jq .
+
+curl "http://localhost:8080/api/69" \
+  -H "Content-Type: application/json" \
+  | jq .
+
+
+
+
+
+//-----------------------------------------------------
+
+AA101
+
+curl http://localhost:8080/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "What is the flight details for AA101?"
+  }'

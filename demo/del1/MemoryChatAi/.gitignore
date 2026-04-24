@@ -34,3 +34,5 @@ build/
 
 ### Local env ###
 env/cloud-openai.env
+env/cloud.env.properties
+env/local.env.properties
