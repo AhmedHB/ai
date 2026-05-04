@@ -10,9 +10,9 @@ spring:
       type: sync
       instructions: "This server provides superhero information"
       sse-endpoint: /sse
-      capabilities.completion: true
-      capabilities.prompt: true
-      capabilities.resource: true
+      capabilities.completion: false
+      capabilities.prompt: false
+      capabilities.resource: false
       capabilities.tool: true
 
 server:

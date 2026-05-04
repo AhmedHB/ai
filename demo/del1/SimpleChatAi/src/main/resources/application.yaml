@@ -27,7 +27,6 @@ spring:
 server:
   port: 8080
 
-
 logging:
   level:
     se.demo: info

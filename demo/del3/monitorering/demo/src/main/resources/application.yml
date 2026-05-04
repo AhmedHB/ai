@@ -38,7 +38,6 @@ spring:
           observations:
             log-prompts: true
 
-
 management:
   server:
     port: 8081

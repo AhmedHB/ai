@@ -34,7 +34,7 @@ curl http://localhost:8080/api/chat \
 curl http://localhost:8080/api/chat \
   -H "Content-Type: application/json" \
   -d '{
-    "userMessage": "Vad är ska man ha för kläder?"
+    "userMessage": "Vad ska man ha för kläder?"
   }'
 
 

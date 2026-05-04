@@ -22,12 +22,12 @@ spring:
           # 0.0–0.2 → very deterministic, factual
           # 0.3–0.7 → balanced (recommended for most apps)
           # 0.8–1.0 → creative, varied, less predictable
-          temperature: 0.1
+          temperature: 0
 
           # Maximum number of tokens in the response.
           # This includes words + punctuation.
           # Low values may truncate responses.
-          max-tokens: 100
+          max-tokens: 5000
 
     # =========================
     # Ollama (local LLM) configuration
@@ -52,7 +52,7 @@ spring:
           # 0.8–1.0 → very creative, exploratory, less predictable
           #
           # Higher values may introduce hallucinations.
-          temperature: 0.1
+          temperature: 0
 
           # ---------------------------
           # MAX TOKENS
@@ -64,7 +64,7 @@ spring:
           #   1000+    → long-form content (articles, docs)
           #
           # NOTE: Very small values will cause abrupt cutoffs.
-          max-tokens: 200
+          max-tokens: 5000
 
           # ---------------------------
           # TOP-K SAMPLING

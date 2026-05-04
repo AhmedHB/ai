@@ -44,3 +44,5 @@ curl "http://localhost:9090/api/69" \
   | jq .
 
 
+# MCP offical inspector
+npx @modelcontextprotocol/inspector
